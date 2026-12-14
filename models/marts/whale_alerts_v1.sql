@@ -1,3 +1,6 @@
+{{ config(
+    materialized='view'
+) }}
 WITH WHALES AS (
     select
         output_address,

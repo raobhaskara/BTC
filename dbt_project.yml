@@ -34,3 +34,6 @@ models:
     # Config indicated by + and applies to all files under models/example/
     marts:
         +materialized: view
+        +post-hook:
+        - "COMMENT ON VIEW {{ this }} IS 'This table was created by dbt';"
+        - "{{ create_latest_version_view() }}"
