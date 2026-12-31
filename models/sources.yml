@@ -12,3 +12,8 @@ sources:
             warn_after:
               count: 1
               period: hour
+  - name: CUSTOMERS
+    database: CUSTOMERS
+    schema: CUSTOMERS
+    tables:
+      - name: CUSTOMER_STATUS

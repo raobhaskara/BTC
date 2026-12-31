@@ -10,14 +10,15 @@ models:
   - name: stg_btc_outputs
     tests:
       - dbt_utils.equal_rowcount:
-          compare_model: ref('stg_btc_outputs_py')
-  
+          arguments:
+            compare_model: ref('stg_btc_outputs_py')
   - name: whale_alerts
     latest_version: 2
     config:
       contract:
         enforced: true
     columns:
+     
       - name: output_address
         data_type: string
         data_tests:
@@ -30,7 +31,7 @@ models:
         data_type: float
     versions:
       - v: 1
-        deprecation_date: 2026-12-13
+        deprecation_date: 2027-12-13
         columns:
           - include: all
       - v: 2
@@ -54,4 +55,3 @@ exposures:
 
     owner:
       name: Bhaskara Rao
-
